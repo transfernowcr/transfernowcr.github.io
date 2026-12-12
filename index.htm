@@ -1,0 +1,241 @@
+<html>
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Aptos;
+	panose-1:2 11 0 4 2 2 2 2 2 4;}
+@font-face
+	{font-family:Consolas;
+	panose-1:2 11 6 9 2 2 4 3 2 4;}
+ /* Style Definitions */
+ p.MsoPlainText, li.MsoPlainText, div.MsoPlainText
+	{mso-style-link:"Plain Text Char";
+	margin:0in;
+	font-size:10.5pt;
+	font-family:Consolas;}
+span.PlainTextChar
+	{mso-style-name:"Plain Text Char";
+	mso-style-link:"Plain Text";
+	font-family:Consolas;}
+.MsoChpDefault
+	{font-size:12.0pt;
+	font-family:"Aptos",sans-serif;}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:115%;}
+@page WordSection1
+	{size:8.5in 11.0in;
+	margin:1.0in 75.1pt 1.0in 75.05pt;}
+div.WordSection1
+	{page:WordSection1;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US style='word-wrap:break-word'>
+
+<div class=WordSection1>
+
+<p class=MsoPlainText><span style='font-family:"Courier New"'>import {
+useSuspenseQuery } from &quot;@tanstack/react-query&quot;;<br />
+import { createFileRoute, Link, type ErrorComponentProps } from
+&quot;@tanstack/react-router&quot;;<br />
+import { CalendarCheck, Car, MapPin, MessageCircle } from
+&quot;lucide-react&quot;;<br />
+import { DestinationExplorer } from
+&quot;@/components/destination-explorer&quot;;<br />
+import { PaymentMethods } from &quot;@/components/payment-methods&quot;;<br
+/>
+import { useLang } from &quot;@/lib/i18n&quot;;<br />
+import { imageUrl, waLink } from &quot;@/lib/site&quot;;<br />
+import { siteDataQuery } from &quot;@/lib/site-query&quot;;<br />
+<br />
+export const Route = createFileRoute(&quot;/&quot;)({<br />
+  loader: ({ context }) =&gt;
+context.queryClient.ensureQueryData(siteDataQuery),<br />
+  head: () =&gt; ({<br />
+    meta: [<br />
+      { title: &quot;TransferNowCR — Airport transfers to Nosara &amp;
+Guanacaste&quot; },<br />
+      { name: &quot;description&quot;, content: &quot;Book private or shared
+transfers from Liberia (LIR) and San José (SJO) airports to Nosara and
+Guanacaste hotels. Fixed prices, door to door.&quot; },<br />
+      { property: &quot;og:title&quot;, content: &quot;TransferNowCR — Airport
+transfers to Nosara &amp; Guanacaste&quot; },<br />
+      { property: &quot;og:description&quot;, content: &quot;Private and shared
+transfers between Costa Rica's airports and Nosara. Fixed prices, door to
+door.&quot; },<br />
+      { property: &quot;og:type&quot;, content: &quot;website&quot; },<br />
+      { name: &quot;twitter:card&quot;, content:
+&quot;summary_large_image&quot; },<br />
+    ],<br />
+  }),<br />
+  component: Index,<br />
+  errorComponent: ({ error }: ErrorComponentProps) =&gt; &lt;p
+className=&quot;p-10 text-center&quot;&gt;{error instanceof Error ?
+error.message : &quot;Something went wrong&quot;}&lt;/p&gt;,<br />
+  notFoundComponent: () =&gt; &lt;p className=&quot;p-10
+text-center&quot;&gt;Not found&lt;/p&gt;,<br />
+});<br />
+<br />
+function Index() {<br />
+  const { data } = useSuspenseQuery(siteDataQuery);<br />
+  const { lang, tr } = useLang();<br />
+  const text = (key: string, fallbackEn: string, fallbackEs: string) =&gt;
+data.texts[key]?.[lang] || tr(fallbackEn, fallbackEs);<br />
+  const hero = data.images[&quot;hero&quot;];<br />
+  const nosara = data.images[&quot;nosara&quot;];<br />
+  const steps = [<br />
+    { icon: MapPin, title: tr(&quot;Choose your trip&quot;, &quot;Elija su
+viaje&quot;), body: tr(&quot;Pick your airport or destination and see the fixed
+price.&quot;, &quot;Seleccione su aeropuerto o destino y vea el precio
+fijo.&quot;) },<br />
+    { icon: CalendarCheck, title: tr(&quot;Send your details&quot;, &quot;Envíe
+sus datos&quot;), body: tr(&quot;Date, flight and hotel — online or by
+WhatsApp.&quot;, &quot;Fecha, vuelo y hotel — en línea o por WhatsApp.&quot;)
+},<br />
+    { icon: Car, title: tr(&quot;Ride door to door&quot;, &quot;Viaje puerta a
+puerta&quot;), body: tr(&quot;We confirm your reservation and take you to your
+hotel.&quot;, &quot;Confirmamos su reserva y lo llevamos hasta su hotel.&quot;)
+},<br />
+  ];<br />
+<br />
+  return (<br />
+    &lt;&gt;<br />
+      &lt;section className=&quot;relative isolate overflow-hidden&quot;&gt;<br
+/>
+        &lt;img<br />
+          src={imageUrl(hero?.path ?? </span><span lang=ES-CR style='font-family:
+"Courier New"'>&quot;hero.jpg&quot;)}<br />
+          alt={hero?.[lang] ?? </span><span style='font-family:"Courier New"'>&quot;&quot;}<br
+/>
+          fetchPriority=&quot;high&quot;<br />
+          width={1920}<br />
+          height={1080}<br />
+          className=&quot;absolute inset-0 -z-20 size-full
+object-cover&quot;<br />
+        /&gt;<br />
+        &lt;div className=&quot;absolute inset-0 -z-10 bg-linear-to-r
+from-ocean-deep/85 via-ocean-deep/55 to-transparent&quot; /&gt;<br />
+        &lt;div className=&quot;mx-auto max-w-6xl px-4 py-24
+text-primary-foreground sm:py-32 lg:py-40&quot;&gt;<br />
+          &lt;p className=&quot;mb-4 inline-flex rounded-full bg-sunset px-3
+py-1 text-xs font-bold tracking-widest text-sunset-foreground
+uppercase&quot;&gt;<br />
+            </span><span lang=ES-CR style='font-family:"Courier New"'>Nosara ·
+Guanacaste · Costa Rica<br />
+          &lt;/p&gt;<br />
+          </span><span style='font-family:"Courier New"'>&lt;h1
+className=&quot;max-w-2xl text-4xl leading-[1.05] font-extrabold text-balance
+sm:text-6xl&quot;&gt;<br />
+            </span><span lang=ES-CR style='font-family:"Courier New"'>{text(&quot;hero_title&quot;,
+&quot;Airport transfers to Nosara &amp; Guanacaste&quot;, &quot;Traslados del
+aeropuerto a Nosara y Guanacaste&quot;)}<br />
+          </span><span style='font-family:"Courier New"'>&lt;/h1&gt;<br />
+          &lt;p className=&quot;mt-5 max-w-xl text-lg
+text-primary-foreground/85&quot;&gt;{text(&quot;hero_subtitle&quot;,
+&quot;&quot;, &quot;&quot;)}&lt;/p&gt;<br />
+          &lt;div className=&quot;mt-8 flex flex-wrap gap-3&quot;&gt;<br />
+            &lt;Link to=&quot;/book&quot; className=&quot;rounded-full
+bg-sunset px-6 py-3.5 font-semibold text-sunset-foreground transition-transform
+hover:-translate-y-0.5&quot;&gt;<br />
+              {tr(&quot;Book your transfer&quot;, &quot;Reserve su
+traslado&quot;)}<br />
+            &lt;/Link&gt;<br />
+            &lt;a href={waLink(tr(&quot;Hello! I'd like to book a
+transfer.&quot;, &quot;¡Hola! Quiero reservar un traslado.&quot;))}
+target=&quot;_blank&quot; rel=&quot;noreferrer&quot;
+className=&quot;inline-flex items-center gap-2 rounded-full bg-primary-foreground/15
+px-6 py-3.5 font-semibold backdrop-blur-sm transition-colors
+hover:bg-primary-foreground/25&quot;&gt;<br />
+              &lt;MessageCircle className=&quot;size-5&quot; aria-hidden /&gt;
+WhatsApp<br />
+            &lt;/a&gt;<br />
+          &lt;/div&gt;<br />
+        &lt;/div&gt;<br />
+      &lt;/section&gt;<br />
+<br />
+      &lt;section className=&quot;mx-auto max-w-6xl px-4 py-16&quot;&gt;<br
+/>
+        &lt;div className=&quot;mb-8 flex flex-wrap items-end justify-between
+gap-4&quot;&gt;<br />
+          &lt;div&gt;<br />
+            &lt;h2 className=&quot;text-3xl font-bold
+sm:text-4xl&quot;&gt;{tr(&quot;Where are you going?&quot;, &quot;¿A dónde
+va?&quot;)}&lt;/h2&gt;<br />
+            &lt;p className=&quot;mt-2
+text-muted-foreground&quot;&gt;{tr(&quot;Tap a destination to see the photo and
+your price.&quot;, &quot;Toque un destino para ver la foto y su
+precio.&quot;)}&lt;/p&gt;<br />
+          &lt;/div&gt;<br />
+          &lt;Link to=&quot;/rates&quot; className=&quot;text-sm font-semibold
+text-primary underline-offset-4 hover:underline&quot;&gt;<br />
+            </span><span lang=ES-CR style='font-family:"Courier New"'>{tr(&quot;See
+all rates &#8594;&quot;, &quot;Ver todos los precios &#8594;&quot;)}<br />
+          </span><span style='font-family:"Courier New"'>&lt;/Link&gt;<br />
+        &lt;/div&gt;<br />
+        &lt;DestinationExplorer routes={data.routes} /&gt;<br />
+      &lt;/section&gt;<br />
+<br />
+      &lt;section className=&quot;bg-secondary/60&quot;&gt;<br />
+        &lt;div className=&quot;mx-auto grid max-w-6xl items-center gap-10 px-4
+py-16 lg:grid-cols-2&quot;&gt;<br />
+          &lt;div&gt;<br />
+            &lt;h2 className=&quot;text-3xl font-bold
+sm:text-4xl&quot;&gt;{tr(&quot;How it works&quot;, &quot;Cómo
+funciona&quot;)}&lt;/h2&gt;<br />
+            &lt;ol className=&quot;mt-8 space-y-6&quot;&gt;<br />
+              {steps.map(({ icon: Icon, title, body }, i) =&gt; (<br />
+                &lt;li key={title} className=&quot;flex gap-4&quot;&gt;<br />
+                  &lt;span className=&quot;flex size-12 shrink-0 items-center
+justify-center rounded-2xl bg-primary text-primary-foreground&quot;&gt;<br />
+                    &lt;Icon className=&quot;size-5&quot; aria-hidden /&gt;<br
+/>
+                  &lt;/span&gt;<br />
+                  &lt;div&gt;<br />
+                    &lt;p className=&quot;font-display text-lg
+font-bold&quot;&gt;{i + 1}. {title}&lt;/p&gt;<br />
+                    &lt;p
+className=&quot;text-muted-foreground&quot;&gt;{body}&lt;/p&gt;<br />
+                  &lt;/div&gt;<br />
+                &lt;/li&gt;<br />
+              ))}<br />
+            &lt;/ol&gt;<br />
+          &lt;/div&gt;<br />
+          &lt;img src={imageUrl(nosara?.path ?? &quot;nosara.jpg&quot;)}
+alt={nosara?.[lang] ?? &quot;&quot;} loading=&quot;lazy&quot; width={1200}
+height={900} className=&quot;aspect-4/3 w-full rounded-3xl object-cover
+shadow-soft&quot; /&gt;<br />
+        &lt;/div&gt;<br />
+      &lt;/section&gt;<br />
+<br />
+      &lt;section className=&quot;mx-auto max-w-6xl px-4 py-16&quot;&gt;<br
+/>
+        &lt;h2 className=&quot;text-3xl font-bold
+sm:text-4xl&quot;&gt;{tr(&quot;Pay your way&quot;, &quot;Pague como
+prefiera&quot;)}&lt;/h2&gt;<br />
+        &lt;p className=&quot;mt-2 mb-8
+text-muted-foreground&quot;&gt;{tr(&quot;Four ways to pay for your
+transfer.&quot;, &quot;Cuatro formas de pagar su traslado.&quot;)}&lt;/p&gt;<br
+/>
+        &lt;PaymentMethods /&gt;<br />
+      &lt;/section&gt;<br />
+    &lt;/&gt;<br />
+  );<br />
+}<br />
+ &nbsp;</span></p>
+
+</div>
+
+</body>
+
+</html>
