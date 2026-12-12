@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransferNowCR | Airport Transfers ⇄ Nosara, Tamarindo & Guanacaste</title>
+<meta name="description" content="TransferNowCR: Private and shared airport shuttles from Liberia (LIR) and San José (SJO) to Nosara, Tamarindo, Samara, Santa Teresa and La Fortuna. Book via WhatsApp +506 8537-3973.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "TransferNowCR",
+  "areaServed": "Nosara & Guanacaste, Costa Rica",
+  "telephone": "+506 8537-3973",
+  "email": "transfernowcr@gmail.com",
+  "priceRange": "$70 - $400"
+}
+</script>
+<style>
+  :root {
+    --teal: #0d7377;
+    --teal-dark: #094f52;
+    --sand: #f7f3ea;
+    --orange: #f79b4a;
+    --dark: #14343b;
+    --white: #ffffff;
+    --wa: #25D366;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--dark); background: var(--sand); line-height: 1.6; }
+  h1, h2, h3 { line-height: 1.2; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { width: min(1160px, 92%); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 50px; font-weight: 600; cursor: pointer; border: none; transition: .25s; font-size: .98rem; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,.38); }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-ghost { background: transparent; color: #fff; border: 2px solid #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.15); }
+  .tag { display: inline-block; background: var(--orange); color: #fff; font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 50px; margin-bottom: 14px; letter-spacing: .6px; text-transform: uppercase; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(13,115,119,.96); backdrop-filter: blur(8px); z-index: 100; box-shadow: 0 2px 15px rgba(0,0,0,.15); }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.25rem; }
+  .logo span { color: var(--orange); }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-links { display: flex; gap: 22px; list-style: none; }
+  .nav-links a { color: #e8f4f4; font-size: .92rem; font-weight: 500; transition: .2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .pill-btn { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 50px; padding: 6px 13px; cursor: pointer; font-weight: 600; font-size: .82rem; transition: .2s; }
+  .pill-btn:hover { background: var(--orange); border-color: var(--orange); }
+  .burger { display: none; background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+  @media(max-width: 860px) {
+    .nav-links { position: absolute; top: 68px; right: 0; background: var(--teal-dark); flex-direction: column; padding: 20px 30px; gap: 16px; display: none; border-radius: 0 0 0 16px; }
+    .nav-links.open { display: flex; }
+    .burger { display: block; }
+  }
+
+  /* HERO */
+  header { min-height: 90vh; display: flex; align-items: center; position: relative;
+    background: linear-gradient(rgba(10,45,50,.58), rgba(10,45,50,.72)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; }
+  .hero { color: #fff; max-width: 740px; padding: 120px 0 70px; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); margin-bottom: 16px; }
+  .hero p { font-size: 1.12rem; opacity: .94; margin-bottom: 28px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+  .badge { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); padding: 7px 15px; border-radius: 50px; font-size: .84rem; backdrop-filter: blur(4px); }
+
+  /* SECTIONS */
+  section { padding: 76px 0; }
+  .sec-title { text-align: center; margin-bottom: 46px; }
+  .sec-title h2 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); }
+  .sec-title p { color: #5b7477; max-width: 600px; margin: 10px auto 0; }
+
+  /* CARDS */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); transition: .25s; }
+  .card:hover { transform: translateY(-5px); }
+  .card .icon { font-size: 2.3rem; margin-bottom: 12px; }
+  .card h3 { margin-bottom: 10px; color: var(--teal-dark); }
+  .card ul { list-style: none; margin-top: 14px; }
+  .card li { padding-left: 22px; position: relative; margin-bottom: 8px; font-size: .94rem; color: #41616a; }
+  .card li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+  /* RATES */
+  #rates { background: var(--teal-dark); color: #fff; }
+  #rates .sec-title p { color: #bfe0e0; }
+  .price-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 26px; align-items: start; }
+  .price-card { background: #fff; color: var(--dark); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); position: relative; }
+  .price-card.featured { border: 3px solid var(--orange); }
+  .popular { position: absolute; top: 14px; right: -34px; background: var(--orange); color: #fff; font-size: .68rem; font-weight: 700; padding: 5px 40px; transform: rotate(45deg); }
+  .price-head { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; padding: 20px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: 12px 16px; border-bottom: 1px solid #eee; font-size: .93rem; text-align: left; }
+  th { color: #5b7477; font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
+  td b { color: var(--teal-dark); font-size: 1.03rem; }
+  .price-foot { padding: 14px 16px; font-size: .82rem; color: #5b7477; background: #fafaf7; }
+
+  /* INTERACTIVE GALLERY (NANO BANANA SHOWCASE) */
+  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .gal-item { position: relative; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow); aspect-ratio: 4/3; background: #dce6e6; }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .gal-item:hover img { transform: scale(1.08); }
+  .gal-item figcaption { position: absolute; inset: auto 0 0 0; padding: 36px 16px 14px; color: #fff; font-weight: 600; font-size: .95rem; background: linear-gradient(transparent, rgba(10,40,45,.88)); display: flex; justify-content: space-between; align-items: center; }
+  .gal-item .tag-nb { background: rgba(247,155,74,.92); padding: 2px 9px; border-radius: 20px; font-size: .72rem; }
+
+  /* LIGHTBOX */
+  .lightbox { position: fixed; inset: 0; background: rgba(5,20,22,.92); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 250; padding: 4vw; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 78vh; max-width: 90vw; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .lightbox p { color: #fff; margin-top: 14px; font-size: 1.05rem; font-weight: 600; }
+  .lb-close { position: absolute; top: 18px; right: 26px; color: #fff; font-size: 2.3rem; cursor: pointer; background: none; border: none; }
+
+  /* BOOKING FORM */
+  #book { background: linear-gradient(180deg, var(--sand), #efe6d4); }
+  .form-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: start; }
+  @media(max-width: 900px) { .form-wrap { grid-template-columns: 1fr; } }
+  form { background: #fff; border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+  .field { margin-bottom: 15px; }
+  label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: 5px; color: var(--teal-dark); }
+  input, select, textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #d5e0e0; border-radius: 10px; font-family: inherit; font-size: .94rem; background: #fbfdfd; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(13,115,119,.12); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .quote-box { background: #eef8f8; border: 1.5px dashed var(--teal); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .quote-box strong { font-size: 1.35rem; color: var(--teal-dark); }
+  .steps { list-style: none; margin-top: 14px; }
+  .steps li { display: flex; gap: 12px; margin-bottom: 14px; font-size: .94rem; }
+  .steps .n { background: var(--teal); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; font-size: .82rem; }
+
+  /* MODALS (TERMS & ADMIN) */
+  .modal { position: fixed; inset: 0; background: rgba(10,30,35,.78); display: none; align-items: center; justify-content: center; z-index: 300; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-box { background: #fff; border-radius: var(--radius); width: min(760px, 96%); max-height: 88vh; overflow-y: auto; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,.35); position: relative; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 18px; }
+  .close-modal { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #5b7477; }
+  .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #d5e0e0; background: #f7f3ea; cursor: pointer; font-weight: 600; font-size: .85rem; }
+  .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .admin-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .btn-del { background: #e55353; color: #fff; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 700; }
+
+  /* FLOATING WA & FOOTER */
+  .wa-float { position: fixed; bottom: 22px; right: 22px; background: var(--wa); color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; box-shadow: 0 8px 24px rgba(37,211,102,.45); z-index: 150; transition: .25s; }
+  .wa-float:hover { transform: scale(1.08); }
+  footer { background: var(--dark); color: #9fb8bc; padding: 48px 0 28px; font-size: .9rem; }
+  footer .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  footer h4 { color: #fff; margin-bottom: 10px; }
+  .copy { text-align: center; margin-top: 28px; padding-top: 18px; border-top: 1px solid #24444c; font-size: .82rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#f7f3ea"/>
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#f79b4a" stroke-width="2.5"/>
+        <text x="32" y="38" font-family="Arial" font-size="15" font-weight="bold" fill="#0d7377" text-anchor="middle">TN</text>
+        <text x="32" y="50" font-family="Arial" font-size="9" font-weight="bold" fill="#f79b4a" text-anchor="middle">CR!</text>
+      </svg>
+      <span>Transfer<span>Now</span>CR!</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#rates" data-i18n="nav.rates">Routes & Rates</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#book" data-i18n="nav.book">Book Now</a></li>
+        <li><a href="#payments" data-i18n="nav.payments">Payments</a></li>
+      </ul>
+      <button class="pill-btn" id="langBtn" onclick="toggleLang()">🌐 ES</button>
+      <button class="pill-btn" onclick="openAdmin()">⚙️ Admin</button>
+      <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="home">
+  <div class="container">
+    <div class="hero">
+      <span class="tag" data-i18n="hero.tag">NOSARA · GUANACASTE · COSTA RICA</span>
+      <h1 data-i18n="hero.h1">Airport Transfers & Shuttles to Nosara and All Guanacaste</h1>
+      <p data-i18n="hero.p">Reliable private and shared shuttles from <b>Liberia Airport (LIR)</b> and <b>San José Airport (SJO)</b> directly to your hotel or vacation rental in Nosara, Tamarindo, Samara, Santa Teresa, and beyond.</p>
+      <div class="hero-btns">
+        <a id="heroWa" class="btn btn-wa" href="https://wa.me/50685373973" target="_blank" data-i18n="hero.wa">💬 Book via WhatsApp</a>
+        <a class="btn btn-ghost" href="#rates" data-i18n="hero.rates">View Routes & Rates ↓</a>
+      </div>
+      <div class="badges">
+        <span class="badge" data-i18n="b1">✈️ Real-time Flight Tracking</span>
+        <span class="badge" data-i18n="b2">❄️ Modern A/C Vans</span>
+        <span class="badge" data-i18n="b3">🏄 Surfboard Friendly</span>
+        <span class="badge" data-i18n="b4">🧒 Free Baby/Child Seats</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-title">
+      <h2 data-i18n="serv.title">Our Transportation Services</h2>
+      <p data-i18n="serv.sub">Door-to-door comfort from the airport terminal straight to paradise.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon">🚙</div>
+        <h3 data-i18n="s1.h">Private Airport Shuttle</h3>
+        <p data-i18n="s1.p">Exclusive vehicle for your group (1–4 passengers base rate, +$10 per extra passenger). Depart on your exact flight schedule.</p>
+        <ul>
+          <li data-i18n="s1.l1">100% flexible departure time</li>
+          <li data-i18n="s1.l2">Complimentary grocery/ATM stop on request</li>
+          <li data-i18n="s1.l3">Direct hotel & Airbnb drop-off in Nosara</li>
+          <li data-i18n="s1.l4">No extra fee for flight delays</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🚐</div>
+        <h3 data-i18n="s2.h">Shared Shuttle (LIR ⇄ Nosara)</h3>
+        <p data-i18n="s2.p">Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels.</p>
+        <ul>
+          <li data-i18n="s2.l1">Departs Nosara at 9:00 AM</li>
+          <li data-i18n="s2.l2">Departs Liberia Airport (LIR) at 3:00 PM</li>
+          <li data-i18n="s2.l3">$70–$80 per person (luggage + surfboard space)</li>
+          <li data-i18n="s2.l4">Reserve at least 24 hours in advance</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🌴</div>
+        <h3 data-i18n="s3.h">Local & Inter-Beach Transfers</h3>
+        <p data-i18n="s3.p">Point-to-point private rides across Guanacaste and Costa Rica: Tamarindo, Samara, Santa Teresa, La Fortuna & Monteverde.</p>
+        <ul>
+          <li data-i18n="s3.l1">Bilingual local Costa Rican drivers</li>
+          <li data-i18n="s3.l2">Full insurance & ICT tourism permits</li>
+          <li data-i18n="s3.l3">Round-trip bookings available</li>
+          <li data-i18n="s3.l4">24/7 WhatsApp concierge support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="rates">
+  <div class="container">
+    <div class="sec-title">
+      <h2 data-i18n="rates.title">Routes & Official Rates</h2>
+      <p data-i18n="rates.sub">Transparent pricing inspired by standard Nosara shuttle tariffs. Private rates cover 1–4 passengers (+$10 per additional passenger).</p>
+    </div>
+    <div class="price-cards">
+      <div class="price-card featured">
+        <span class="popular" data-i18n="pop">MOST POPULAR</span>
+        <div class="price-head">
+          <h3 data-i18n="pc1.h">🚙 Private Transfers (1–4 Pax)</h3>
+          <small data-i18n="pc1.sub">One-way rate per vehicle · +$10/extra pax</small>
+        </div>
+        <table>
+          <thead><tr><th data-i18n="th.route">Route (Either Direction)</th><th data-i18n="th.rate">Rate (USD)</th></tr></thead>
+          <tbody id="privateRatesBody"></tbody>
+        </table>
+        <div class="price-foot" data-i18n="pc1.foot">✓ Includes A/C, flight monitoring, child seat on request & door-to-door service.</div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-head">
+          <h3 data-i18n="pc2.h">🚐 Shared Shuttles (Per Person)</h3>
+          <small data-i18n="pc2.sub">Scheduled daily departures</small>
+        </div>
+        <table>
+          <thead><tr><th data-i18n="th.route">Route</th><th data-i18n="th.schedule">Schedule</th><th data-i18n="th.rate">Rate</th></tr></thead>
+          <tbody id="sharedRatesBody"></tbody>
+        </table>
+        <div class="price-foot" data-i18n="pc2.foot">🕘 Please book at least 24 hours prior. Custom group shuttles available on request.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE GALLERY (NANO BANANA) -->
+<section id="gallery">
+  <div class="container">
+    <div class="sec-title">
+      <h2 data-i18n="gal.title">Explore Guanacaste & Our Fleet</h2>
+      <p data-i18n="gal.sub">Click any card to zoom in. Visuals curated with Nano Banana interactive gallery.</p>
+    </div>
+    <div class="gal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <button class="lb-close" aria-label="Close">✕</button>
+  <img id="lbImg" src="" alt="Preview">
+  <p id="lbCaption"></p>
+</div>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="container">
+    <div class="sec-title">
+      <h2 data-i18n="book.title">Book Your Transfer</h2>
+      <p data-i18n="book.sub">Instant quote calculator + direct WhatsApp & Email dispatch.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="bookingForm">
+        <div class="row">
+          <div class="field"><label data-i18n="f.name">Full Name *</label><input type="text" id="fName" required></div>
+          <div class="field"><label data-i18n="f.phone">WhatsApp / Phone *</label><input type="tel" id="fPhone" placeholder="+1 / +506 ..." required></div>
+        </div>
+        <div class="field"><label data-i18n="f.email">Email Address *</label><input type="email" id="fEmail" required></div>
+        <div class="row">
+          <div class="field">
+            <label data-i18n="f.type">Service Type *</label>
+            <select id="fType" onchange="updateRouteOptions()">
+              <option value="PRIVATE" data-i18n="opt.private">Private Shuttle (1–4 pax base)</option>
+              <option value="SHARED" data-i18n="opt.shared">Shared Shuttle (per person)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="f.route">Select Route *</label>
+            <select id="fRoute" onchange="calcQuote()"></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label data-i18n="f.pax">Passengers *</label><input type="number" id="fPax" min="1" max="14" value="2" oninput="calcQuote()" required></div>
+          <div class="field">
+            <label data-i18n="f.trip">Trip Direction</label>
+            <select id="fTrip" onchange="calcQuote()">
+              <option value="ONEWAY" data-i18n="opt.oneway">One-Way</option>
+              <option value="ROUND" data-i18n="opt.round">Round-Trip (Ida y Vuelta)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label data-i18n="f.date">Travel Date *</label><input type="date" id="fDate" required></div>
+          <div class="field"><label data-i18n="f.time">Pickup / Flight Time</label><input type="time" id="fTime"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label data-i18n="f.flight">Airline & Flight #</label><input type="text" id="fFlight" placeholder="e.g. UA 1420"></div>
+          <div class="field"><label data-i18n="f.hotel">Hotel / Villa in Nosara</label><input type="text" id="fHotel" placeholder="e.g. Harmony Hotel / Guiones"></div>
+        </div>
+        <div class="field"><label data-i18n="f.notes">Surfboards, Child Seats or Notes</label><textarea id="fNotes" rows="2"></textarea></div>
+
+        <div class="quote-box">
+          <span data-i18n="f.est">Estimated Total (USD):</span>
+          <strong id="estTotal">$180</strong>
+        </div>
+
+        <div class="field">
+          <label style="display:flex;gap:8px;align-items:center;font-weight:400;">
+            <input type="checkbox" required style="width:auto;">
+            <span><span data-i18n="f.agree">I accept the</span> <a href="#" onclick="openTerms();return false;" style="color:var(--teal);font-weight:700;text-decoration:underline;" data-i18n="f.termsLink">Terms & Conditions</a></span>
+          </label>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button type="submit" class="btn btn-wa" data-i18n="f.btnWa">💬 Send via WhatsApp</button>
+          <button type="button" class="btn btn-primary" onclick="sendEmailOnly()" data-i18n="f.btnEmail">📧 Send via Email</button>
+        </div>
+      </form>
+
+      <div>
+        <h3 style="color:var(--teal-dark);margin-bottom:10px;" data-i18n="how.h">How Booking Works</h3>
+        <ul class="steps">
+          <li><span class="n">1</span><span data-i18n="how.1">Choose your route, passengers, and travel date to see your instant rate.</span></li>
+          <li><span class="n">2</span><span data-i18n="how.2">Click <b>Send via WhatsApp</b> (or Email) — your complete reservation summary is generated automatically.</span></li>
+          <li><span class="n">3</span><span data-i18n="how.3">We confirm driver assignment and send payment confirmation via WhatsApp & <b>transfernowcr@gmail.com</b>.</span></li>
+          <li><span class="n">4</span><span data-i18n="how.4">Meet your driver holding a personalized <b>TransferNowCR</b> sign at arrivals!</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments">
+  <div class="container">
+    <div class="sec-title">
+      <h2 data-i18n="pay.title">Payment Methods</h2>
+      <p data-i18n="pay.sub">Flexible payment options. Share your receipt on WhatsApp (+506 8537-3973) to lock in your ride.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="text-align:center;">
+        <div class="icon">🏦</div>
+        <h3 data-i18n="pay.c1h">Costa Rica IBAN Transfer</h3>
+        <p data-i18n="pay.c1p">Direct local bank transfer (USD / CRC)</p>
+        <code style="display:block;background:#f7f3ea;padding:10px;border-radius:10px;font-weight:700;color:var(--teal-dark);margin:12px 0;font-size:.92rem;">CR73016100094100020740</code>
+        <button class="btn btn-primary" onclick="copyText('CR73016100094100020740', this)" data-i18n="pay.copy">📋 Copy IBAN</button>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="icon">🅿️</div>
+        <h3>PayPal</h3>
+        <p data-i18n="pay.c2p">International cards & PayPal balance</p>
+        <p style="font-weight:700;color:var(--teal-dark);margin:10px 0;">+506 8537-3973 / transfernowcr@gmail.com</p>
+        <a class="btn" style="background:#003087;color:#fff;" href="https://paypal.me/50685373973" target="_blank" data-i18n="pay.c2btn">Pay with PayPal</a>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="icon">📱</div>
+        <h3 data-i18n="pay.c3h">SINPE Móvil & Cash</h3>
+        <p style="font-size:1.35rem;font-weight:700;color:var(--teal-dark);margin:10px 0;">+506 8537-3973</p>
+        <p data-i18n="pay.c3p">Instant SINPE Móvil in Costa Rica or Cash (USD / Colones) directly to your driver.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div>
+      <h4>TransferNowCR! 🌴</h4>
+      <p data-i18n="foot.1">Private & shared airport transfers in Nosara & Guanacaste, Costa Rica.</p>
+      <p style="margin-top:8px;"><a href="#" onclick="openTerms();return false;" style="color:var(--orange);" data-i18n="foot.terms">📄 Terms & Conditions</a></p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.2">Contact</h4>
+      <p>📱 WhatsApp: <a href="https://wa.me/50685373973" target="_blank">+506 8537-3973</a><br>
+      📧 Email: <a href="mailto:transfernowcr@gmail.com">transfernowcr@gmail.com</a><br>
+      🌐 Web: <a href="https://transfernowcr.github.io" target="_blank">transfernowcr.github.io</a></p>
+    </div>
+    <div>
+      <h4 data-i18n="foot.3">Shared Shuttle Hours</h4>
+      <p data-i18n="foot.3p">Nosara → LIR: 9:00 AM<br>Liberia Airport (LIR) → Nosara: 3:00 PM</p>
+    </div>
+  </div>
+  <div class="copy">© 2026 TransferNowCR · Nosara, Guanacaste, Costa Rica</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/50685373973?text=Hi%20TransferNowCR!%20I%20would%20like%20to%20book%20a%20transfer." target="_blank" aria-label="WhatsApp">💬</a>
+
+<!-- TERMS MODAL -->
+<div class="modal" id="termsModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="terms.title">Terms & Conditions — TransferNowCR</h3>
+      <button class="close-modal" onclick="document.getElementById('termsModal').classList.remove('open')">✕</button>
+    </div>
+    <div id="termsContent" style="white-space:pre-line;font-size:.94rem;color:#334e54;"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>⚙️ TransferNowCR — Admin Panel</h3>
+      <button class="close-modal" onclick="document.getElementById('adminModal').classList.remove('open')">✕</button>
+    </div>
+
+    <div id="adminLoginView">
+      <p style="margin-bottom:14px;color:#5b7477;">Sign in to edit routes, rates, gallery images, and terms & conditions.</p>
+      <div class="field"><label>Username</label><input type="text" id="admUser" placeholder="transfernow"></div>
+      <div class="field"><label>Password</label><input type="password" id="admPass" placeholder="••••••••"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="doAdminLogin()">Login</button>
+      <p id="admErr" style="color:#d93025;margin-top:10px;font-size:.88rem;display:none;">Invalid credentials.</p>
+    </div>
+
+    <div id="adminEditorView" style="display:none;">
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('tabRates', this)">🚐 Routes & Prices</button>
+        <button class="tab-btn" onclick="switchTab('tabGallery', this)">🖼️ Images (Nano Banana)</button>
+        <button class="tab-btn" onclick="switchTab('tabTerms', this)">📄 Terms & Conditions</button>
+        <button class="tab-btn" onclick="switchTab('tabExport', this)">💾 Export / Reset</button>
+      </div>
+
+      <div id="tabRates" class="tab-pane active">
+        <h4 style="margin-bottom:8px;">Private Routes (1–4 pax base USD)</h4>
+        <div id="admPrivateList"></div>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem;margin-bottom:18px;" onclick="addPrivateRow()">+ Add Private Route</button>
+
+        <h4 style="margin-bottom:8px;">Shared Shuttles (Per person USD)</h4>
+        <div id="admSharedList"></div>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem;" onclick="addSharedRow()">+ Add Shared Route</button>
+      </div>
+
+      <div id="tabGallery" class="tab-pane">
+        <p style="font-size:.86rem;color:#5b7477;margin-bottom:10px;">Paste Nano Banana image URLs or upload local images to update the interactive gallery.</p>
+        <div id="admGalleryList"></div>
+        <button class="btn btn-primary" style="padding:8px 16px;font-size:.85rem;" onclick="addGalleryRow()">+ Add Image</button>
+      </div>
+
+      <div id="tabTerms" class="tab-pane">
+        <div class="field"><label>Terms & Conditions (English)</label><textarea id="admTermsEn" rows="6"></textarea></div>
+        <div class="field"><label>Términos y Condiciones (Español)</label><textarea id="admTermsEs" rows="6"></textarea></div>
+      </div>
+
+      <div id="tabExport" class="tab-pane">
+        <p style="font-size:.9rem;margin-bottom:12px;">Changes save automatically in your browser. To publish your edited version permanently to GitHub Pages, download the updated <b>index.html</b> and upload it to your repository.</p>
+        <button class="btn btn-wa" onclick="exportUpdatedHTML()">⬇️ Download Updated index.html for GitHub</button>
+        <button class="btn" style="background:#eee;margin-left:8px;" onclick="resetDefaults()">↺ Restore Defaults</button>
+      </div>
+
+      <div style="margin-top:20px;border-top:1px solid #eee;padding-top:14px;display:flex;justify-content:space-between;">
+        <button class="btn btn-primary" onclick="saveAdminChanges()">✅ Save & Apply Changes</button>
+        <button class="btn" style="background:#eee;" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="appDataScript">
+const DEFAULT_DATA = {
+  privateRoutes: [
+    { route: "Liberia Airport (LIR) ⇄ Nosara", price: 180 },
+    { route: "Tamarindo ⇄ Nosara", price: 160 },
+    { route: "Papagayo / Playa Hermosa ⇄ Nosara", price: 180 },
+    { route: "Liberia Downtown ⇄ Nosara", price: 200 },
+    { route: "La Fortuna (Arenal) ⇄ Nosara", price: 300 },
+    { route: "Monteverde ⇄ Nosara", price: 300 },
+    { route: "San José Airport (SJO) ⇄ Nosara", price: 325 },
+    { route: "Santa Teresa ⇄ Nosara", price: 325 },
+    { route: "San José City ⇄ Nosara", price: 350 },
+    { route: "Manuel Antonio ⇄ Nosara", price: 400 }
+  ],
+  sharedRoutes: [
+    { route: "Nosara → Liberia Airport (LIR)", schedule: "9:00 AM", price: 75 },
+    { route: "Liberia Airport (LIR) → Nosara", schedule: "3:00 PM", price: 75 }
+  ],
+  gallery: [
+    { title: "Playa Guiones · Nosara", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" },
+    { title: "Liberia Airport (LIR) VIP Pickup", url: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" },
+    { title: "Modern A/C Shuttle Vans", url: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=80" },
+    { title: "Tamarindo & Guanacaste Coast", url: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" },
+    { title: "Surfboard & Adventure Ready", url: "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=900&q=80" },
+    { title: "Samara & Nicoya Peninsula", url: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80" }
+  ],
+  terms: {
+    en: "1. Reservations & Confirmation: Private transfers require at least 12 hours advance notice; shared shuttles require 24 hours.
+2. Flight Delays: We monitor all incoming flights at LIR and SJO at no additional cost.
+3. Cancellation Policy: Free cancellation up to 24 hours before pickup. Cancellations within 24 hours are non-refundable.
+4. Luggage & Surfboards: Standard luggage and up to 2 surfboards are included free of charge in private transfers (please notify in advance).
+5. Payments: A 30% deposit via IBAN, PayPal, or SINPE Móvil confirms your reservation; remaining balance may be paid in cash (USD/CRC) upon pickup.",
+    es: "1. Reservas y Confirmación: Traslados privados requieren al menos 12 horas de anticipación; shuttles compartidos requieren 24 horas.
+2. Retrasos de Vuelo: Monitoreamos todos los vuelos en LIR y SJO sin costo adicional.
+3. Política de Cancelación: Cancelación gratuita hasta 24 horas antes de la recogida. Cancelaciones con menos de 24 horas no son reembolsables.
+4. Equipaje y Tablas de Surf: Equipaje estándar y hasta 2 tablas de surf incluidos gratis en traslados privados (avisar previamente).
+5. Pagos: Un depósito del 30% vía IBAN, PayPal o SINPE Móvil asegura su cupo; el saldo puede pagarse en efectivo (USD/CRC) al abordar."
+  }
+};
+</script>
+
+<script>
+const I18N = {
+  en: {
+    "nav.services": "Services", "nav.rates": "Routes & Rates", "nav.gallery": "Gallery", "nav.book": "Book Now", "nav.payments": "Payments",
+    "hero.tag": "NOSARA · GUANACASTE · COSTA RICA",
+    "hero.h1": "Airport Transfers & Shuttles to Nosara and All Guanacaste",
+    "hero.p": "Reliable private and shared shuttles from <b>Liberia Airport (LIR)</b> and <b>San José Airport (SJO)</b> directly to your hotel or vacation rental in Nosara, Tamarindo, Samara, Santa Teresa, and beyond.",
+    "hero.wa": "💬 Book via WhatsApp", "hero.rates": "View Routes & Rates ↓",
+    "b1": "✈️ Real-time Flight Tracking", "b2": "❄️ Modern A/C Vans", "b3": "🏄 Surfboard Friendly", "b4": "🧒 Free Baby/Child Seats",
+    "serv.title": "Our Transportation Services", "serv.sub": "Door-to-door comfort from the airport terminal straight to paradise.",
+    "s1.h": "Private Airport Shuttle", "s1.p": "Exclusive vehicle for your group (1–4 passengers base rate, +$10 per extra passenger). Depart on your exact flight schedule.",
+    "s1.l1": "100% flexible departure time", "s1.l2": "Complimentary grocery/ATM stop on request", "s1.l3": "Direct hotel & Airbnb drop-off in Nosara", "s1.l4": "No extra fee for flight delays",
+    "s2.h": "Shared Shuttle (LIR ⇄ Nosara)", "s2.p": "Budget-friendly daily shared shuttle connecting Liberia Airport (LIR) and Nosara hotels.",
+    "s2.l1": "Departs Nosara at 9:00 AM", "s2.l2": "Departs Liberia Airport (LIR) at 3:00 PM", "s2.l3": "$75 per person (luggage + surfboard space)", "s2.l4": "Reserve at least 24 hours in advance",
+    "s3.h": "Local & Inter-Beach Transfers", "s3.p": "Point-to-point private rides across Guanacaste and Costa Rica: Tamarindo, Samara, Santa Teresa, La Fortuna & Monteverde.",
+    "s3.l1": "Bilingual local Costa Rican drivers", "s3.l2": "Full insurance & ICT tourism permits", "s3.l3": "Round-trip bookings available", "s3.l4": "24/7 WhatsApp concierge support",
+    "rates.title": "Routes & Official Rates", "rates.sub": "Transparent pricing based on standard Nosara shuttle tariffs. Private rates cover 1–4 passengers (+$10 per additional passenger).",
+    "pop": "MOST POPULAR", "pc1.h": "🚙 Private Transfers (1–4 Pax)", "pc1.sub": "One-way rate per vehicle · +$10/extra pax", "pc1.foot": "✓ Includes A/C, flight monitoring, child seat on request & door-to-door service.",
+    "pc2.h": "🚐 Shared Shuttles (Per Person)", "pc2.sub": "Scheduled daily departures", "pc2.foot": "🕘 Please book at least 24 hours prior. Custom group shuttles available on request.",
+    "th.route": "Route", "th.rate": "Rate (USD)", "th.schedule": "Schedule",
+    "gal.title": "Explore Guanacaste & Our Fleet", "gal.sub": "Click any card to zoom in. Visuals curated with Nano Banana interactive gallery.",
+    "book.title": "Book Your Transfer", "book.sub": "Instant quote calculator + direct WhatsApp & Email dispatch.",
+    "f.name": "Full Name *", "f.phone": "WhatsApp / Phone *", "f.email": "Email Address *", "f.type": "Service Type *",
+    "opt.private": "Private Shuttle (1–4 pax base)", "opt.shared": "Shared Shuttle (per person)",
+    "f.route": "Select Route *", "f.pax": "Passengers *", "f.trip": "Trip Direction", "opt.oneway": "One-Way", "opt.round": "Round-Trip",
+    "f.date": "Travel Date *", "f.time": "Pickup / Flight Time", "f.flight": "Airline & Flight #", "f.hotel": "Hotel / Villa in Nosara",
+    "f.notes": "Surfboards, Child Seats or Notes", "f.est": "Estimated Total (USD):", "f.agree": "I accept the", "f.termsLink": "Terms & Conditions",
+    "f.btnWa": "💬 Send via WhatsApp", "f.btnEmail": "📧 Send via Email",
+    "how.h": "How Booking Works",
+    "how.1": "Choose your route, passengers, and travel date to see your instant rate.",
+    "how.2": "Click <b>Send via WhatsApp</b> (or Email) — your complete reservation summary is generated automatically.",
+    "how.3": "We confirm driver assignment and send payment confirmation via WhatsApp & <b>transfernowcr@gmail.com</b>.",
+    "how.4": "Meet your driver holding a personalized <b>TransferNowCR</b> sign at arrivals!",
+    "pay.title": "Payment Methods", "pay.sub": "Flexible payment options. Share your receipt on WhatsApp (+506 8537-3973) to lock in your ride.",
+    "pay.c1h": "Costa Rica IBAN Transfer", "pay.c1p": "Direct local bank transfer (USD / CRC)", "pay.copy": "📋 Copy IBAN",
+    "pay.c2p": "International cards & PayPal balance", "pay.c2btn": "Pay with PayPal",
+    "pay.c3h": "SINPE Móvil & Cash", "pay.c3p": "Instant SINPE Móvil in Costa Rica or Cash (USD / Colones) directly to your driver.",
+    "foot.1": "Private & shared airport transfers in Nosara & Guanacaste, Costa Rica.", "foot.terms": "📄 Terms & Conditions",
+    "foot.2": "Contact", "foot.3": "Shared Shuttle Hours", "foot.3p": "Nosara → LIR: 9:00 AM<br>Liberia Airport (LIR) → Nosara: 3:00 PM",
+    "terms.title": "Terms & Conditions — TransferNowCR"
+  },
+  es: {
+    "nav.services": "Servicios", "nav.rates": "Rutas y Tarifas", "nav.gallery": "Galería", "nav.book": "Reservar", "nav.payments": "Pagos",
+    "hero.tag": "NOSARA · GUANACASTE · COSTA RICA",
+    "hero.h1": "Traslados de Aeropuerto y Shuttles a Nosara y todo Guanacaste",
+    "hero.p": "Shuttles privados y compartidos desde el <b>Aeropuerto de Liberia (LIR)</b> y <b>Aeropuerto de San José (SJO)</b> directo a tu hotel o villa en Nosara, Tamarindo, Sámara, Santa Teresa y más.",
+    "hero.wa": "💬 Reservar por WhatsApp", "hero.rates": "Ver Rutas y Tarifas ↓",
+    "b1": "✈️ Monitoreo de vuelos", "b2": "❄️ Vans modernas con A/C", "b3": "🏄 Espacio para tablas de surf", "b4": "🧒 Sillas para niños gratis",
+    "serv.title": "Nuestros Servicios de Transporte", "serv.sub": "Comodidad puerta a puerta desde la terminal del aeropuerto directo al paraíso.",
+    "s1.h": "Traslado Privado de Aeropuerto", "s1.p": "Vehículo exclusivo para tu grupo (tarifa base 1–4 pasajeros, +$10 por pasajero adicional). Salida según el horario de tu vuelo.",
+    "s1.l1": "Horario de salida 100% flexible", "s1.l2": "Parada cortesía en supermercado o cajero", "s1.l3": "Entrega directa en hoteles y Airbnb en Nosara", "s1.l4": "Sin cargo extra por retrasos de vuelo",
+    "s2.h": "Shuttle Compartido (LIR ⇄ Nosara)", "s2.p": "Shuttle diario económico conectando el Aeropuerto de Liberia (LIR) y hoteles en Nosara.",
+    "s2.l1": "Sale de Nosara a las 9:00 AM", "s2.l2": "Sale del Aeropuerto de Liberia (LIR) a las 3:00 PM", "s2.l3": "$75 por persona (equipaje + tabla de surf)", "s2.l4": "Reservar con al menos 24 horas de anticipación",
+    "s3.h": "Traslados Locales e Inter-Playas", "s3.p": "Viajes privados punto a punto en Guanacaste y Costa Rica: Tamarindo, Sámara, Santa Teresa, La Fortuna y Monteverde.",
+    "s3.l1": "Choferes locales bilingües", "s3.l2": "Pólizas completas y permisos del ICT", "s3.l3": "Reservas de ida y vuelta disponibles", "s3.l4": "Soporte por WhatsApp 24/7",
+    "rates.title": "Rutas y Tarifas Oficiales", "rates.sub": "Precios transparentes basados en tarifas estándar de Nosara. Tarifas privadas cubren 1–4 pasajeros (+$10 por pasajero adicional).",
+    "pop": "MÁS POPULAR", "pc1.h": "🚙 Traslados Privados (1–4 Pax)", "pc1.sub": "Tarifa por vehículo · +$10/pax extra", "pc1.foot": "✓ Incluye A/C, monitoreo de vuelo, silla de niño a solicitud y servicio puerta a puerta.",
+    "pc2.h": "🚐 Shuttles Compartidos (Por Persona)", "pc2.sub": "Salidas diarias programadas", "pc2.foot": "🕘 Reservar al menos 24 horas antes. Shuttles grupales personalizados disponibles.",
+    "th.route": "Ruta", "th.rate": "Tarifa (USD)", "th.schedule": "Horario",
+    "gal.title": "Explora Guanacaste y Nuestra Flota", "gal.sub": "Haz clic en cualquier imagen para ampliarla. Galería interactiva con Nano Banana.",
+    "book.title": "Reserva tu Traslado", "book.sub": "Cotizador instantáneo + envío directo por WhatsApp y Correo.",
+    "f.name": "Nombre Completo *", "f.phone": "WhatsApp / Teléfono *", "f.email": "Correo Electrónico *", "f.type": "Tipo de Servicio *",
+    "opt.private": "Shuttle Privado (base 1–4 pax)", "opt.shared": "Shuttle Compartido (por persona)",
+    "f.route": "Selecciona Ruta *", "f.pax": "Pasajeros *", "f.trip": "Tipo de Viaje", "opt.oneway": "Solo Ida", "opt.round": "Ida y Vuelta",
+    "f.date": "Fecha del Viaje *", "f.time": "Hora de Recogida / Vuelo", "f.flight": "Aerolínea y N° Vuelo", "f.hotel": "Hotel / Villa en Nosara",
+    "f.notes": "Tablas de surf, silla de bebé o notas", "f.est": "Total Estimado (USD):", "f.agree": "Acepto los", "f.termsLink": "Términos y Condiciones",
+    "f.btnWa": "💬 Enviar por WhatsApp", "f.btnEmail": "📧 Enviar por Correo",
+    "how.h": "Cómo Funciona la Reserva",
+    "how.1": "Elige tu ruta, pasajeros y fecha para ver tu tarifa al instante.",
+    "how.2": "Haz clic en <b>Enviar por WhatsApp</b> (o Correo) — tu resumen completo se genera automáticamente.",
+    "how.3": "Confirmamos chofer asignado y enviamos confirmación vía WhatsApp y <b>transfernowcr@gmail.com</b>.",
+    "how.4": "¡Tu chofer te esperará con un rótulo de <b>TransferNowCR</b> en llegadas!",
+    "pay.title": "Métodos de Pago", "pay.sub": "Opciones flexibles. Envía tu comprobante por WhatsApp (+506 8537-3973) para confirmar tu viaje.",
+    "pay.c1h": "Transferencia IBAN Costa Rica", "pay.c1p": "Transferencia bancaria local (USD / CRC)", "pay.copy": "📋 Copiar IBAN",
+    "pay.c2p": "Tarjetas internacionales y saldo PayPal", "pay.c2btn": "Pagar con PayPal",
+    "pay.c3h": "SINPE Móvil y Efectivo", "pay.c3p": "SINPE Móvil inmediato en Costa Rica o Efectivo (USD / Colones) directamente al chofer.",
+    "foot.1": "Traslados privados y compartidos en Nosara y Guanacaste, Costa Rica.", "foot.terms": "📄 Términos y Condiciones",
+    "foot.2": "Contacto", "foot.3": "Horarios Shuttle Compartido", "foot.3p": "Nosara → LIR: 9:00 AM<br>Aeropuerto Liberia (LIR) → Nosara: 3:00 PM",
+    "terms.title": "Términos y Condiciones — TransferNowCR"
+  }
+};
+
+let APP_DATA = JSON.parse(localStorage.getItem('tn_site_data')) || structuredClone(DEFAULT_DATA);
+let currentLang = localStorage.getItem('tn_lang') || 'en';
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('tn_lang', lang);
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const val = I18N[lang][el.dataset.i18n];
+    if (val) el.innerHTML = val;
+  });
+  document.getElementById('langBtn').textContent = lang === 'en' ? '🌐 ES' : '🌐 EN';
+  document.getElementById('termsContent').textContent = APP_DATA.terms[lang];
+}
+
+function toggleLang() {
+  applyLang(currentLang === 'en' ? 'es' : 'en');
+}
+
+function renderSiteData() {
+  document.getElementById('privateRatesBody').innerHTML = APP_DATA.privateRoutes
+    .map(r => `<tr><td>${r.route}</td><td><b>$${r.price}</b></td></tr>`).join('');
+  document.getElementById('sharedRatesBody').innerHTML = APP_DATA.sharedRoutes
+    .map(r => `<tr><td>${r.route}</td><td>${r.schedule}</td><td><b>$${r.price}</b></td></tr>`).join('');
+  document.getElementById('galleryGrid').innerHTML = APP_DATA.gallery
+    .map(g => `<figure class="gal-item" onclick="openLightbox('${g.url.replace(/'/g,"\'")}', '${g.title.replace(/'/g,"\'")}')">
+      <img src="${g.url}" alt="${g.title}" loading="lazy">
+      <figcaption><span>${g.title}</span><span class="tag-nb">Nano Banana ✨</span></figcaption>
+    </figure>`).join('');
+  document.getElementById('termsContent').textContent = APP_DATA.terms[currentLang];
+  updateRouteOptions();
+}
+
+function updateRouteOptions() {
+  const type = document.getElementById('fType').value;
+  const sel = document.getElementById('fRoute');
+  const list = type === 'PRIVATE' ? APP_DATA.privateRoutes : APP_DATA.sharedRoutes;
+  sel.innerHTML = list.map((r, idx) => `<option value="${idx}">${r.route} ($${r.price})</option>`).join('');
+  calcQuote();
+}
+
+function calcQuote() {
+  const type = document.getElementById('fType').value;
+  const idx = parseInt(document.getElementById('fRoute').value || 0, 10);
+  const pax = Math.max(1, parseInt(document.getElementById('fPax').value || 1, 10));
+  const mult = document.getElementById('fTrip').value === 'ROUND' ? 2 : 1;
+  let total = 0;
+  if (type === 'PRIVATE') {
+    const base = APP_DATA.privateRoutes[idx]?.price || 180;
+    const extraPax = pax > 4 ? (pax - 4) * 10 : 0;
+    total = (base + extraPax) * mult;
+  } else {
+    const perPax = APP_DATA.sharedRoutes[idx]?.price || 75;
+    total = perPax * pax * mult;
+  }
+  document.getElementById('estTotal').textContent = `$${total} USD`;
+  return total;
+}
+
+function buildBookingSummary() {
+  const type = document.getElementById('fType').value;
+  const idx = parseInt(document.getElementById('fRoute').value || 0, 10);
+  const routeObj = type === 'PRIVATE' ? APP_DATA.privateRoutes[idx] : APP_DATA.sharedRoutes[idx];
+  const total = calcQuote();
+  return `🌴 *NEW RESERVATION — TransferNowCR*
+• Service: ${type === 'PRIVATE' ? 'Private Shuttle' : 'Shared Shuttle'}
+• Route: ${routeObj ? routeObj.route : ''}
+• Trip: ${document.getElementById('fTrip').value === 'ROUND' ? 'Round-Trip' : 'One-Way'}
+• Passengers: ${document.getElementById('fPax').value}
+• Date & Time: ${document.getElementById('fDate').value} ${document.getElementById('fTime').value || ''}
+• Flight #: ${document.getElementById('fFlight').value || 'N/A'}
+• Hotel / Villa: ${document.getElementById('fHotel').value || 'TBC'}
+• Notes: ${document.getElementById('fNotes').value || 'None'}
+• Estimated Total: $${total} USD
+
+👤 Name: ${document.getElementById('fName').value}
+📱 Phone: ${document.getElementById('fPhone').value}
+📧 Email: ${document.getElementById('fEmail').value}`;
+}
+
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const msg = buildBookingSummary();
+  window.open('https://wa.me/50685373973?text=' + encodeURIComponent(msg), '_blank');
+  const subj = 'TransferNowCR Booking — ' + document.getElementById('fName').value;
+  setTimeout(() => {
+    window.location.href = `mailto:transfernowcr@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+  }, 400);
+});
+
+function sendEmailOnly() {
+  const form = document.getElementById('bookingForm');
+  if (!form.reportValidity()) return;
+  const msg = buildBookingSummary();
+  const subj = 'TransferNowCR Booking — ' + document.getElementById('fName').value;
+  window.location.href = `mailto:transfernowcr@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+}
+
+function openLightbox(url, caption) {
+  document.getElementById('lbImg').src = url;
+  document.getElementById('lbCaption').textContent = caption;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function openTerms() {
+  document.getElementById('termsContent').textContent = APP_DATA.terms[currentLang];
+  document.getElementById('termsModal').classList.add('open');
+}
+
+function copyText(txt, btn) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = currentLang === 'en' ? '✅ Copied!' : '✅ ¡Copiado!';
+    setTimeout(() => btn.textContent = old, 1800);
+  });
+}
+
+/* ==================== ADMIN PANEL ==================== */
+function openAdmin() {
+  document.getElementById('adminModal').classList.add('open');
+  if (sessionStorage.getItem('tn_admin_ok') === '1') showAdminEditor();
+}
+
+function doAdminLogin() {
+  const u = document.getElementById('admUser').value.trim();
+  const p = document.getElementById('admPass').value;
+  if (u === 'transfernow' && p === 'Justin04@') {
+    sessionStorage.setItem('tn_admin_ok', '1');
+    document.getElementById('admErr').style.display = 'none';
+    showAdminEditor();
+  } else {
+    document.getElementById('admErr').style.display = 'block';
+  }
+}
+
+function logoutAdmin() {
+  sessionStorage.removeItem('tn_admin_ok');
+  document.getElementById('adminEditorView').style.display = 'none';
+  document.getElementById('adminLoginView').style.display = 'block';
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showAdminEditor() {
+  document.getElementById('adminLoginView').style.display = 'none';
+  document.getElementById('adminEditorView').style.display = 'block';
+
+  document.getElementById('admPrivateList').innerHTML = APP_DATA.privateRoutes.map((r, i) => `
+    <div class="admin-row">
+      <input type="text" class="adm-pr-route" value="${r.route}">
+      <input type="number" class="adm-pr-price" value="${r.price}">
+      <span>USD</span>
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`).join('');
+
+  document.getElementById('admSharedList').innerHTML = APP_DATA.sharedRoutes.map((r, i) => `
+    <div class="admin-row">
+      <input type="text" class="adm-sh-route" value="${r.route}">
+      <input type="text" class="adm-sh-sched" value="${r.schedule}">
+      <input type="number" class="adm-sh-price" value="${r.price}">
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`).join('');
+
+  document.getElementById('admGalleryList').innerHTML = APP_DATA.gallery.map((g, i) => `
+    <div class="admin-row" style="grid-template-columns:1.2fr 2fr auto auto;">
+      <input type="text" class="adm-gal-title" value="${g.title}" placeholder="Caption">
+      <input type="text" class="adm-gal-url" value="${g.url}" placeholder="Image URL or Base64">
+      <label class="pill-btn" style="background:var(--teal);margin:0;">📁<input type="file" accept="image/*" style="display:none;" onchange="uploadLocalImg(this)"></label>
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`).join('');
+
+  document.getElementById('admTermsEn').value = APP_DATA.terms.en;
+  document.getElementById('admTermsEs').value = APP_DATA.terms.es;
+}
+
+function addPrivateRow() {
+  document.getElementById('admPrivateList').insertAdjacentHTML('beforeend', `
+    <div class="admin-row">
+      <input type="text" class="adm-pr-route" placeholder="New Route ⇄ Nosara">
+      <input type="number" class="adm-pr-price" value="150">
+      <span>USD</span>
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`);
+}
+
+function addSharedRow() {
+  document.getElementById('admSharedList').insertAdjacentHTML('beforeend', `
+    <div class="admin-row">
+      <input type="text" class="adm-sh-route" placeholder="Route">
+      <input type="text" class="adm-sh-sched" value="10:00 AM">
+      <input type="number" class="adm-sh-price" value="75">
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`);
+}
+
+function addGalleryRow() {
+  document.getElementById('admGalleryList').insertAdjacentHTML('beforeend', `
+    <div class="admin-row" style="grid-template-columns:1.2fr 2fr auto auto;">
+      <input type="text" class="adm-gal-title" placeholder="Destination Title">
+      <input type="text" class="adm-gal-url" placeholder="Nano Banana Image URL">
+      <label class="pill-btn" style="background:var(--teal);margin:0;">📁<input type="file" accept="image/*" style="display:none;" onchange="uploadLocalImg(this)"></label>
+      <button class="btn-del" onclick="this.parentElement.remove()">✕</button>
+    </div>`);
+}
+
+function uploadLocalImg(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    input.closest('.admin-row').querySelector('.adm-gal-url').value = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveAdminChanges() {
+  const newPrivate = [];
+  document.querySelectorAll('#admPrivateList .admin-row').forEach(row => {
+    const route = row.querySelector('.adm-pr-route').value.trim();
+    const price = parseFloat(row.querySelector('.adm-pr-price').value) || 0;
+    if (route) newPrivate.push({ route, price });
+  });
+
+  const newShared = [];
+  document.querySelectorAll('#admSharedList .admin-row').forEach(row => {
+    const route = row.querySelector('.adm-sh-route').value.trim();
+    const schedule = row.querySelector('.adm-sh-sched').value.trim();
+    const price = parseFloat(row.querySelector('.adm-sh-price').value) || 0;
+    if (route) newShared.push({ route, schedule, price });
+  });
+
+  const newGallery = [];
+  document.querySelectorAll('#admGalleryList .admin-row').forEach(row => {
+    const title = row.querySelector('.adm-gal-title').value.trim();
+    const url = row.querySelector('.adm-gal-url').value.trim();
+    if (title && url) newGallery.push({ title, url });
+  });
+
+  APP_DATA = {
+    privateRoutes: newPrivate,
+    sharedRoutes: newShared,
+    gallery: newGallery,
+    terms: {
+      en: document.getElementById('admTermsEn').value,
+      es: document.getElementById('admTermsEs').value
+    }
+  };
+  localStorage.setItem('tn_site_data', JSON.stringify(APP_DATA));
+  renderSiteData();
+  alert('Changes saved and applied!');
+}
+
+function resetDefaults() {
+  if (!confirm('Restore original routes, prices and terms?')) return;
+  localStorage.removeItem('tn_site_data');
+  APP_DATA = structuredClone(DEFAULT_DATA);
+  renderSiteData();
+  showAdminEditor();
+}
+
+function exportUpdatedHTML() {
+  saveAdminChanges();
+  const docClone = document.documentElement.cloneNode(true);
+  docClone.querySelector('#adminModal').classList.remove('open');
+  docClone.querySelector('#termsModal').classList.remove('open');
+  docClone.querySelector('#appDataScript').textContent = 'const DEFAULT_DATA = ' + JSON.stringify(APP_DATA, null, 2) + ';';
+  const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+renderSiteData();
+applyLang(currentLang);
+</script>
+</body>
+</html>
